@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desmatamento - Projeto Agrinho</title>
+    <style>
+        /* CSS */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background-color: #a5d6a7;
+            padding: 10px;
+        }
+
+        nav button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #4caf50;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        nav button:hover {
+            background-color: #388e3c;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 10px;
+        }
+
+        section {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        section.active {
+            display: block;
+        }
+
+        footer {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        #plantButton {
+            padding: 10px 20px;
+            background-color: #ff9800;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #plantButton:hover {
+            background-color: #f57c00;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Desmatamento</h1>
+    <p>Projeto Agrinho 2026</p>
+</header>
+
+<nav>
+    <button onclick="showSection('info')">O que é?</button>
+    <button onclick="showSection('causas')">Causas</button>
+    <button onclick="showSection('consequencias')">Consequências</button>
+    <button onclick="showSection('solucoes')">Soluções</button>
+</nav>
+
+<main>
+    <section id="info" class="active">
+        <h2>O que é o desmatamento?</h2>
+        <p>O desmatamento é a remoção da vegetação natural, geralmente para agricultura, pecuária ou urbanização.</p>
+    </section>
+
+    <section id="causas">
+        <h2>Principais causas</h2>
+        <ul>
+            <li>Expansão agrícola</li>
+            <li>Pecuária</li>
+            <li>Extração de madeira</li>
+            <li>Queimadas</li>
+        </ul>
+    </section>
+
+    <section id="consequencias">
+        <h2>Consequências</h2>
+        <ul>
+            <li>Perda da biodiversidade</li>
+            <li>Mudanças climáticas</li>
+            <li>Erosão do solo</li>
+            <li>Redução da água disponível</li>
+        </ul>
+    </section>
+
+    <section id="solucoes">
+        <h2>Soluções</h2>
+        <p>Preservação das florestas, reflorestamento, fiscalização ambiental e educação.</p>
+        <button id="plantButton">Plante uma árvore 🌱</button>
+        <p id="counter">Árvores plantadas: 0</p>
+    </section>
+</main>
+
+<footer>
+    Projeto Agrinho - Conscientização sobre o Desmatamento
+</footer>
+
+<script>
+    // JavaScript
+
+    // Função para mostrar a seção clicada no menu
+    function showSection(sectionId) {
+        const sections = document.querySelectorAll('main section');
+        sections.forEach(sec => sec.classList.remove('active'));
+
+        const selected = document.getElementById(sectionId);
+        selected.classList.add('active');
+    }
+
+    // Contador de árvores plantadas
+    let count = 0;
+    const plantButton = document.getElementById('plantButton');
+    const counter = document.getElementById('counter');
+
+    plantButton.addEventListener('click', () => {
+        count++;
+        counter.textContent = `Árvores plantadas: ${count}`;
+    });
+</script>
+
+</body>
+</html>
